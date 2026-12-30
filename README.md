@@ -63,7 +63,18 @@ cargo run --locked -- show target/catalog.json
 cargo run --locked -- show examples/personal.toml
 ```
 
-Type an action, an app name or a shortcut. Use ↑ and ↓ to navigate and Escape to close. The palette is read-only. The footer shows the selected shortcut’s scope and sources. On macOS, Control+Option appears as Super and is searchable as Caps for keyboards using that remap.
+Search for an app, action, group, or shortcut. For example, type `flscrn` to find **Toggle fullscreen**. Keydex matches letters in order for terms of three or more characters. A query with `+` uses literal matching. Type `Caps+F` or `Super+F` to find `Ctrl+Alt+F`.
+
+Keydex groups AeroSpace shortcuts by action and other shortcuts by app. It ranks groups by their best match. The footer shows the selected shortcut's app, scope, and sources. The palette never runs a shortcut.
+
+| Key | Action |
+| --- | --- |
+| Up or Down | Select the previous or next result |
+| Tab or Shift+Tab | Jump to the next or previous group. Wrap at either end. |
+| Page Up or Page Down | Move one page |
+| Command+Up or Command+Down | Jump to the first or last result |
+| Home or End | Jump to the first or last result |
+| Escape | Close the palette |
 
 To launch from AeroSpace, install with `cargo install --locked --path . --root ~/.local` and place your compiled catalog at `~/.config/keydex/catalog.json`. Add this entry under `[mode.main.binding]` in AeroSpace.
 
@@ -72,3 +83,10 @@ ctrl-alt-k = 'exec-and-forget test -x "$HOME/.local/bin/keydex" && "$HOME/.local
 ```
 
 AeroSpace handles the shortcut. Keydex uses a native AppKit panel without a terminal, global key listener or persistent service. The compiler remains available on other platforms.
+
+## Code layout
+
+- `src/providers/` reads manual TOML and AeroSpace bindings.
+- `src/catalog.rs` normalizes chords, merges duplicates, and finds conflicts.
+- `src/ui/` loads catalogs, formats keycaps, ranks matches, and tracks selection. Its tests run without a window.
+- `src/ui/macos/` owns AppKit event handling, the panel, and the visual theme. The renderer reuses visible rows as you navigate.

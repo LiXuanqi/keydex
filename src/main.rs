@@ -1,15 +1,12 @@
-mod aerospace;
 mod catalog;
-#[cfg(target_os = "macos")]
-mod panel;
-#[cfg(target_os = "macos")]
-mod viewer;
+mod providers;
+#[cfg(any(target_os = "macos", test))]
+mod ui;
 
-use catalog::{Binding, Catalog};
+use catalog::Catalog;
 use clap::Parser;
-use serde::Deserialize;
+use providers::Provider;
 use std::{
-    fs,
     io::Write,
     path::{Path, PathBuf},
     process::ExitCode,
@@ -35,51 +32,31 @@ enum Cli {
     },
 }
 
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct Manual {
-    bindings: Vec<catalog::Entry>,
-}
-
-fn read_input(path: &Path, is_manual: bool) -> Result<Vec<Binding>, String> {
-    let text = fs::read_to_string(path).map_err(|e| e.to_string())?;
-    if is_manual {
-        let input: Manual = toml::from_str(&text).map_err(|e| e.to_string())?;
-        input
-            .bindings
-            .into_iter()
-            .enumerate()
-            .map(|(index, entry)| {
-                entry
-                    .normalize()
-                    .map_err(|e| format!("binding {}: {e}", index + 1))
-            })
-            .collect()
-    } else {
-        aerospace::parse(&text)
-    }
-}
-
 fn build(manual: Vec<PathBuf>, aerospace: Vec<PathBuf>, output: PathBuf) -> Result<(), String> {
     let mut catalog = Catalog::default();
     let inputs = manual
         .iter()
-        .map(|p| (p, true))
-        .chain(aerospace.iter().map(|p| (p, false)));
-    for (path, is_manual) in inputs {
+        .map(|p| (p, Provider::Manual))
+        .chain(aerospace.iter().map(|p| (p, Provider::AeroSpace)));
+    for (path, provider) in inputs {
         if output.exists() && output.canonicalize().ok() == path.canonicalize().ok() {
             return Err("output must not overwrite an input".into());
         }
-        let label = if is_manual || aerospace.len() > 1 {
+        let label = if provider == Provider::Manual || aerospace.len() > 1 {
             path.file_stem()
                 .and_then(|s| s.to_str())
                 .filter(|s| !s.trim().is_empty())
-                .unwrap_or(if is_manual { "manual" } else { "aerospace" })
+                .unwrap_or(if provider == Provider::Manual {
+                    "manual"
+                } else {
+                    "aerospace"
+                })
         } else {
             "aerospace"
         };
-        let bindings =
-            read_input(path, is_manual).map_err(|e| format!("{}: {e}", path.display()))?;
+        let bindings = provider
+            .read(path)
+            .map_err(|e| format!("{}: {e}", path.display()))?;
         for binding in bindings {
             catalog.insert(binding, label);
         }
@@ -118,7 +95,7 @@ fn main() -> ExitCode {
             output,
         } => build(manual, aerospace, output),
         #[cfg(target_os = "macos")]
-        Cli::Show { file } => viewer::load(&file).and_then(panel::show),
+        Cli::Show { file } => ui::show(&file),
     };
     match result {
         Ok(()) => ExitCode::SUCCESS,
