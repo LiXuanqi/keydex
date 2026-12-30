@@ -1,0 +1,110 @@
+[[bindings]]
+app = "chrome"
+keys = "Cmd+L"
+description = "Focus address bar"
+
+[[bindings]]
+app = "chrome"
+keys = "Cmd+Shift+T"
+description = "Reopen closed tab"
+
+[[bindings]]
+app = "chrome"
+keys = "Cmd+Shift+A"
+description = "Search tabs"
+
+[[bindings]]
+app = "finder"
+keys = "Cmd+Shift+G"
+description = "Go to folder"
+
+[[bindings]]
+app = "finder"
+keys = "Cmd+Shift+N"
+description = "Create folder"
+
+[[bindings]]
+app = "finder"
+keys = "Space"
+description = "Quick Look"
+
+[[bindings]]
+app = "macos"
+scope = "global"
+keys = "Cmd+Space"
+description = "Open Spotlight"
+
+[[bindings]]
+app = "macos"
+scope = "global"
+keys = "Cmd+Shift+4"
+description = "Capture a selection"
+
+[[bindings]]
+app = "macos"
+scope = "global"
+keys = "Cmd+Tab"
+description = "Switch apps"
+
+[[bindings]]
+app = "safari"
+keys = "Cmd+Shift+R"
+description = "Show Reader"
+
+[[bindings]]
+app = "safari"
+keys = "Cmd+Shift+T"
+description = "Reopen closed tab"
+
+[[bindings]]
+app = "safari"
+keys = "Cmd+D"
+description = "Add bookmark"
+
+[[bindings]]
+app = "aerospace"
+scope = "global"
+keys = "Ctrl+Alt+H"
+description = "Focus left"
+
+[[bindings]]
+app = "aerospace"
+scope = "global"
+keys = "Ctrl+Alt+L"
+description = "Focus right"
+
+[[bindings]]
+app = "aerospace"
+scope = "global"
+keys = "Ctrl+Alt+J"
+description = "Focus down"
+
+[[bindings]]
+app = "aerospace"
+scope = "global"
+keys = "Ctrl+Alt+K"
+description = "Focus up"
+
+[[bindings]]
+app = "aerospace"
+scope = "global"
+keys = "Ctrl+Alt+F"
+description = "Toggle fullscreen"
+
+[[bindings]]
+app = "aerospace"
+scope = "global"
+keys = "Ctrl+Alt+Shift+Space"
+description = "Toggle floating"
+
+[[bindings]]
+app = "aerospace"
+scope = "global"
+keys = "Ctrl+Alt+1"
+description = "Switch to workspace 1"
+
+[[bindings]]
+app = "aerospace"
+scope = "global"
+keys = "Ctrl+Alt+2"
+description = "Switch to workspace 2"

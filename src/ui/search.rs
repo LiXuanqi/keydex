@@ -45,10 +45,13 @@ pub fn items(doc: &Document) -> Vec<Item> {
         .iter()
         .map(|row| {
             let b = &row.binding;
-            let app = if b.app == "aerospace" {
-                "AeroSpace"
-            } else {
-                &b.app
+            let app = match b.app.as_str() {
+                "aerospace" => "AeroSpace",
+                "chrome" => "Chrome",
+                "finder" => "Finder",
+                "macos" => "macOS",
+                "safari" => "Safari",
+                other => other,
             };
             let group = group(app, &b.description).to_owned();
             let (caps, mut fields) = keycap::format(&b.keys[0]);

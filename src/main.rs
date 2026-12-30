@@ -1,10 +1,11 @@
 mod catalog;
+mod config;
 mod providers;
 #[cfg(any(target_os = "macos", test))]
 mod ui;
 
 use catalog::Catalog;
-use clap::Parser;
+use clap::{Parser, Subcommand};
 use providers::Provider;
 use std::{
     io::Write,
@@ -14,10 +15,27 @@ use std::{
 
 #[derive(Parser)]
 #[command(version, about)]
-enum Cli {
+#[cfg_attr(
+    target_os = "macos",
+    command(
+        after_help = "With no command, open shortcuts.toml, then catalog.json, or the demo if neither exists."
+    )
+)]
+struct Cli {
+    #[command(subcommand)]
+    command: Option<Command>,
+}
+
+#[derive(Subcommand)]
+enum Command {
+    /// Create shortcuts.toml in the Keydex config directory without overwriting it.
+    Init,
+    #[cfg(target_os = "macos")]
+    /// Browse built-in examples without reading your configuration.
+    Demo,
     #[cfg(target_os = "macos")]
     /// Open a floating shortcut palette from JSON or manual TOML.
-    Show { file: PathBuf },
+    Show { file: Option<PathBuf> },
     /// Compile TOML sources into a portable JSON catalog.
     Build {
         /// Handwritten shortcuts TOML. May be repeated.
@@ -88,14 +106,24 @@ fn build(manual: Vec<PathBuf>, aerospace: Vec<PathBuf>, output: PathBuf) -> Resu
 }
 
 fn main() -> ExitCode {
-    let result = match Cli::parse() {
-        Cli::Build {
+    let result = match Cli::parse().command {
+        Some(Command::Init) => config::init(),
+        Some(Command::Build {
             manual,
             aerospace,
             output,
-        } => build(manual, aerospace, output),
+        }) => build(manual, aerospace, output),
         #[cfg(target_os = "macos")]
-        Cli::Show { file } => ui::show(&file),
+        Some(Command::Show { file }) => ui::show(file, false),
+        #[cfg(target_os = "macos")]
+        Some(Command::Demo) => ui::demo().and_then(ui::open),
+        #[cfg(target_os = "macos")]
+        None => ui::show(None, true),
+        #[cfg(not(target_os = "macos"))]
+        None => {
+            use clap::CommandFactory;
+            Cli::command().print_help().map_err(|e| e.to_string())
+        }
     };
     match result {
         Ok(()) => ExitCode::SUCCESS,

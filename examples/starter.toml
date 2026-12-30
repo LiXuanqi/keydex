@@ -1,0 +1,11 @@
+# Add one [[bindings]] table per shortcut. Keydex only displays these entries.
+# Set scope = "global" inside a table for a system-wide shortcut.
+[[bindings]]
+app = "chrome"
+keys = "Cmd+Shift+T"
+description = "Reopen closed tab"
+
+[[bindings]]
+app = "finder"
+keys = "Cmd+Shift+G"
+description = "Go to folder"

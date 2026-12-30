@@ -1,5 +1,5 @@
 mod aerospace;
-mod manual;
+pub(crate) mod manual;
 
 use crate::catalog::Binding;
 use std::{fs, path::Path};
