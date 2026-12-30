@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "app": "aerospace",
+      "keys": ["ctrl+alt+f"],
+      "description": "Toggle fullscreen",
+      "scope": "global",
+      "sources": ["aerospace", "personal"]
+    },
+    {
+      "app": "aerospace",
+      "keys": ["ctrl+alt+left"],
+      "description": "Focus left",
+      "scope": "global",
+      "sources": ["aerospace"]
+    },
+    {
+      "app": "chrome",
+      "keys": ["cmd+shift+t"],
+      "description": "Reopen closed tab",
+      "sources": ["personal"]
+    },
+    {
+      "app": "demo",
+      "keys": ["ctrl+alt+f"],
+      "description": "Open search",
+      "scope": "global",
+      "sources": ["personal"]
+    }
+  ]
+}

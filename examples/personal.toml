@@ -1,0 +1,17 @@
+[[bindings]]
+app = "chrome"
+keys = "Cmd+Shift+T"
+description = "Reopen closed tab"
+
+[[bindings]]
+app = "aerospace"
+keys = "Option+Ctrl+F"
+description = "Toggle fullscreen"
+scope = "global"
+
+# Intentional collision to demonstrate the warning.
+[[bindings]]
+app = "demo"
+keys = "Ctrl+Alt+F"
+description = "Open search"
+scope = "global"

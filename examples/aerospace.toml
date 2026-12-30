@@ -1,0 +1,3 @@
+[mode.main.binding]
+ctrl-alt-left = 'focus left'
+ctrl-alt-f = 'fullscreen'
