@@ -44,7 +44,7 @@ pub fn run<'a>(app: &NSApplication, panel: &NSPanel, state: &mut Palette<'a>, vi
                     _ => navigation(&event),
                 },
                 NSEventType::LeftMouseDown => {
-                    let y = H - event.locationInWindow().y - TOP;
+                    let y = height(state.len()) - event.locationInWindow().y - TOP;
                     (0.0..STEP * ROWS as f64)
                         .contains(&y)
                         .then_some(Nav::Click((y / STEP) as usize))

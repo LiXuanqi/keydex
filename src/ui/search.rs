@@ -58,17 +58,14 @@ pub fn items(doc: &Document) -> Vec<Item> {
             } else {
                 "App"
             };
-            let detail = format!(
-                "{}{}  ·  {}  ·  {}",
-                if conflict {
-                    "Possible conflict  ·  "
-                } else {
-                    ""
-                },
-                app,
-                scope,
-                row.sources.join(", ")
-            );
+            let mut detail = format!("{app}  ·  {scope}");
+            if conflict {
+                detail.insert_str(0, "Possible conflict  ·  ");
+            }
+            if !matches!(row.sources.as_slice(), [source] if source.eq_ignore_ascii_case(app)) {
+                detail.push_str("  ·  ");
+                detail.push_str(&row.sources.join(", "));
+            }
             fields.extend([
                 app.to_lowercase(),
                 group.to_lowercase(),
