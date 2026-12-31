@@ -9,12 +9,11 @@ Keydex is a floating shortcut reference for macOS. Search by app, action, or key
 
 ## Try the demo
 
-On macOS, install the Xcode Command Line Tools and a current stable [Rust toolchain](https://rustup.rs/). With access to the repository, run these commands.
+On macOS, install the Xcode Command Line Tools and a current stable [Rust toolchain](https://rustup.rs/). Install Keydex from [crates.io](https://crates.io/crates/keydex) and open the demo.
 
 ```sh
-git clone https://github.com/LiXuanqi/keydex.git
-cd keydex
-cargo run --locked -- demo
+cargo install keydex --locked
+keydex demo
 ```
 
 The palette opens with [20 built-in examples](examples/demo.toml). The demo leaves your files alone and works without AeroSpace or Karabiner.
@@ -23,13 +22,11 @@ The palette opens with [20 built-in examples](examples/demo.toml). The demo leav
 2. Clear the search and type `flscrn` to find **Toggle fullscreen**.
 3. Press **Esc** to close the palette and return to the terminal.
 
-## Install and add your shortcuts
+## Add your shortcuts
 
-From the repository root, install Keydex in `~/.local/bin`. The export makes it available in this shell. Add that directory to your shell's `PATH` for future sessions if needed.
+Create a starter configuration and open the palette.
 
 ```sh
-cargo install --locked --path . --root ~/.local
-export PATH="$HOME/.local/bin:$PATH"
 keydex init
 keydex show
 ```
@@ -89,7 +86,7 @@ Keydex reads common focus, movement, resize, layout, workspace, and app launch c
 To open the compiled catalog with **Control+Option+K**, add this binding under `[mode.main.binding]` in AeroSpace and reload its configuration. Check whether the chord is already in use first.
 
 ```toml
-ctrl-alt-k = 'exec-and-forget test -x "$HOME/.local/bin/keydex" && "$HOME/.local/bin/keydex" show "$HOME/.config/keydex/catalog.json"'
+ctrl-alt-k = 'exec-and-forget test -x "$HOME/.cargo/bin/keydex" && "$HOME/.cargo/bin/keydex" show "$HOME/.config/keydex/catalog.json"'
 ```
 
 If you already map held Caps Lock to Control+Option, **Caps+K** opens the palette. AeroSpace handles the hotkey. Keydex runs only while the palette is open.

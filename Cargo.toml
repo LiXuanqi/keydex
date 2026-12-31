@@ -3,6 +3,8 @@ name = "keydex"
 version = "0.1.0"
 edition = "2024"
 description = "Compile keyboard shortcuts into a searchable catalog"
+license = "MIT"
+repository = "https://github.com/LiXuanqi/keydex"
 
 [dependencies]
 clap = { version = "4", features = ["derive"] }
